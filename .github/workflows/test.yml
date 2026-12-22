@@ -1,0 +1,23 @@
+name: Test
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: crypto
+        uses: ./
+        with:
+          symbols: BTC,ETH,SOL
+          file: README.md
+          marker: TEST
+        continue-on-error: true
+      - id: out
+        uses: ./
+        with:
+          symbols: BTC,ETH
+      - run: |
+          test -n "${{ steps.out.outputs.fear_greed }}"
+          echo "${{ steps.out.outputs.markdown }}"
