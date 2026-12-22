@@ -1,0 +1,42 @@
+name: 'Crypto market snapshot'
+description: 'Put live crypto prices and the Fear and Greed index into your README or workflow. Free, no API key.'
+author: 'web3coverage'
+branding:
+  icon: 'trending-up'
+  color: 'gray-dark'
+inputs:
+  symbols:
+    description: 'Comma separated tickers, for example BTC,ETH,SOL'
+    required: false
+    default: 'BTC,ETH,SOL'
+  file:
+    description: 'File to update between the markers. Leave empty to only set outputs.'
+    required: false
+    default: ''
+  marker:
+    description: 'Marker name. The block goes between <!-- NAME:START --> and <!-- NAME:END -->'
+    required: false
+    default: 'CRYPTO'
+outputs:
+  markdown:
+    description: 'Markdown table with prices and market overview'
+    value: ${{ steps.run.outputs.markdown }}
+  json:
+    description: 'Raw data as JSON'
+    value: ${{ steps.run.outputs.json }}
+  fear_greed:
+    description: 'Fear and Greed index, 0 to 100'
+    value: ${{ steps.run.outputs.fear_greed }}
+  changed:
+    description: 'true when the file was updated'
+    value: ${{ steps.run.outputs.changed }}
+runs:
+  using: 'composite'
+  steps:
+    - id: run
+      shell: bash
+      env:
+        INPUT_SYMBOLS: ${{ inputs.symbols }}
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_MARKER: ${{ inputs.marker }}
+      run: node "$GITHUB_ACTION_PATH/index.js"
