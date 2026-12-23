@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: web3coverage/crypto-market-action@v1
+      - uses: web3coverage/crypto-market-action@v1.0.1
         with:
           symbols: BTC,ETH,SOL
           file: README.md
@@ -48,11 +48,15 @@ The block between the markers will look like this:
 
 Market cap $1.71T · BTC dominance 53.34% · Fear and Greed 12 (Extreme fear)
 
+Updated 2026-12-22 14:00 UTC · Data: [web3coverage](https://web3coverage.com/en/charts?utm_source=github&utm_medium=addon&utm_campaign=action)
+
+Tickers in the real block link to the coin pages. Tickers outside the top 100 are skipped with a warning in the log.
+
 ## Use the numbers in other steps
 
 ```yaml
 - id: crypto
-  uses: web3coverage/crypto-market-action@v1
+  uses: web3coverage/crypto-market-action@v1.0.1
   with:
     symbols: BTC,ETH
 - if: ${{ steps.crypto.outputs.fear_greed < 25 }}
@@ -73,7 +77,7 @@ Market cap $1.71T · BTC dominance 53.34% · Fear and Greed 12 (Extreme fear)
 |---|---|
 | `markdown` | The table and the market line as Markdown |
 | `json` | Raw prices and market overview |
-| `fear_greed` | Fear and Greed index, 0 to 100 |
+| `fear_greed` | Fear and Greed index, 0 to 100, or `n/a` when it is unavailable |
 | `changed` | `true` when the file was updated |
 
 ## Limits

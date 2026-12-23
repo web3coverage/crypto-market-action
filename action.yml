@@ -25,7 +25,7 @@ outputs:
     description: 'Raw data as JSON'
     value: ${{ steps.run.outputs.json }}
   fear_greed:
-    description: 'Fear and Greed index, 0 to 100'
+    description: 'Fear and Greed index, 0 to 100, or n/a when it is unavailable'
     value: ${{ steps.run.outputs.fear_greed }}
   changed:
     description: 'true when the file was updated'
